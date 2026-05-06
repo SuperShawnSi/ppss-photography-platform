@@ -1,0 +1,58 @@
+.ys-orbit-logo {
+  width: 164px;
+  height: 164px;
+  display: inline-block;
+  color: #121212;
+  user-select: none;
+  transform-origin: 256px 256px;
+  transition: transform 260ms ease, color 220ms ease, opacity 220ms ease;
+}
+
+/* Fit current site language: pure monochrome */
+.dark .ys-orbit-logo {
+  color: #f2f2f2;
+}
+
+.ys-orbit-logo .ring {
+  stroke-width: 15;
+  opacity: 0.9;
+}
+
+.ys-orbit-logo .y-spine {
+  stroke-width: 15;
+  opacity: 0.94;
+}
+
+.ys-orbit-logo .y-branch {
+  stroke-width: 15;
+  opacity: 0.94;
+}
+
+.ys-orbit-logo .rails .rail {
+  stroke-width: 28;
+  opacity: 0.74;
+}
+
+.ys-orbit-logo .hub {
+  opacity: 1;
+}
+
+/* Keep motion subtle and premium */
+.ys-orbit-logo:hover {
+  transform: scale(1.018);
+}
+
+.ys-orbit-logo:hover .rails .rail {
+  opacity: 0.88;
+}
+
+.ys-orbit-logo:active {
+  transform: scale(0.992);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ys-orbit-logo {
+    transition: none;
+  }
+}

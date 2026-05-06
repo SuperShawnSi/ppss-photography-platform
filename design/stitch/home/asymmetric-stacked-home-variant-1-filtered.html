@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refined Filtered Gallery Index</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1466b8",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "sans": ["Newsreader", "serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(20, 102, 184, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(20, 102, 184, 0.4);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0; 
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, z-index 0s linear;
+        }
+        .hover-lift:hover {
+            transform: scale(1.02) translateY(-4px);
+            z-index: 50 !important;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display selection:bg-primary/20 selection:text-primary">
+<div class="relative min-h-screen w-full flex flex-col overflow-x-hidden">
+<header class="fixed top-0 left-0 right-0 z-[100] flex items-start justify-between px-6 py-6 md:px-12 lg:px-20 transition-all duration-300 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-slate-200/50 dark:border-slate-800/50">
+<div class="flex flex-col gap-3 w-full">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-2 group cursor-pointer">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200 text-xl transition-transform duration-300 group-hover:rotate-12">
+                            shutter_speed
+                        </span>
+<h1 class="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                            Student Name
+                        </h1>
+</div>
+<nav class="hidden md:flex items-center gap-8 pt-1">
+<a class="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors" href="#">Work</a>
+<a class="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors" href="#">About</a>
+<a class="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors" href="#">Contact</a>
+</nav>
+<button class="md:hidden p-2 text-slate-900 dark:text-slate-100 pt-1">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-up delay-100 pt-2 border-t border-slate-100 dark:border-slate-800/30 mt-2">
+<div class="flex items-center gap-3 font-mono text-xs tracking-tight text-slate-500 dark:text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="uppercase">Status: Active Filter</span>
+<span class="hidden md:inline text-slate-300 dark:text-slate-700">|</span>
+<span class="text-slate-800 dark:text-slate-200">INDEX: [Urban Stories] + TAG: [#50mm]</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-mono text-xs text-slate-400 dark:text-slate-600">
+                            12 frames found
+                        </span>
+<a class="text-xs font-mono text-red-400 hover:text-red-600 dark:hover:text-red-300 transition-colors flex items-center gap-1 group" href="#">
+                            [CLEAR_FILTERS]
+                            <span class="material-symbols-outlined text-[14px] transition-transform group-hover:rotate-90">close</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-40 pb-24 px-4 md:px-12 lg:px-20 max-w-[1600px] mx-auto w-full">
+<div class="relative w-full min-h-[140vh] flex flex-col gap-32 md:gap-0 md:block">
+<div class="md:absolute md:top-0 md:left-[0%] md:w-[55%] z-10 animate-fade-up delay-100">
+<figure class="relative group">
+<div class="overflow-hidden rounded-sm shadow-xl hover-lift bg-slate-100 dark:bg-slate-900">
+<img alt="Cinematic street scene with blurred city lights at dusk" class="w-full h-auto object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500 aspect-[16/9]" data-alt="Cinematic street scene with blurred city lights at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv0QtUlDxr68MzW-MnKs6rlJVAEz06LwNmGLdvoJ85xy9FJ-Iy-nLYnvLcW7I6h9HNzMK3bCVMGdiXoI-_YZ712pWNvziIx1_GEUAjYBSjddevygtGRdpnxgDmY_9qCzpzq-qbpE9F6zEZef2-lUBeZaOyCdZCfFYY_COD6beyAwDD6ltzUWMmMVFIgRkTN8qv73p4v8_-KWTePgVPY342KeZKikwPgzOq8keqsRhiolCfftHwpawT1Y_JQYkEWMYepCPQYM5n1dSU"/>
+</div>
+<figcaption class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Tokyo Drift / 2023</span>
+<span class="text-[10px] font-mono text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ID: #IMG_8821</span>
+</figcaption>
+</figure>
+</div>
+<div class="md:absolute md:top-[15%] md:right-[0%] md:w-[38%] z-20 animate-fade-up delay-200">
+<figure class="relative group">
+<div class="overflow-hidden rounded-sm shadow-2xl hover-lift bg-slate-100 dark:bg-slate-900 md:mt-12">
+<img alt="Portrait of a woman with dramatic lighting looking away" class="w-full h-auto object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500 aspect-[3/4]" data-alt="Portrait of a woman with dramatic lighting looking away" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsCx5iOOCrs4tk-Rbh5lmxNT95K9GhrgBEIOOGLHKt_v-5Em4Oq1Ez2vZK65Jwo7qEQlsU_dXz8qds-ZILZgUCoeogK1HihmXaL6JbeuTbOn6TEWlAQiokWNWPgKS74UqVYoLuJLDL3B91hayKMwuxmz2jrQo5p1qVE1ozhfkWwtS9wLLI6ZoxEeOpoJW2rDJoe8_FHBIuWKg5jcDUgITC4tNxYX19_ZP7bQDls9PaL6BNFG2s26iliUvoaLWWTQl2_nWYOYKuVuOB"/>
+</div>
+<figcaption class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Shibuya Crossing</span>
+<span class="text-[10px] font-mono text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ID: #IMG_8842</span>
+</figcaption>
+</figure>
+</div>
+<div class="md:absolute md:top-[45%] md:left-[5%] md:w-[28%] z-30 animate-fade-up delay-300">
+<figure class="relative group">
+<div class="overflow-hidden rounded-sm shadow-lg hover-lift bg-slate-100 dark:bg-slate-900">
+<img alt="Close up detail of a vintage film camera lens" class="w-full h-auto object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500 aspect-square" data-alt="Close up detail of a vintage film camera lens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYzLyTZ7Wygm10fh_bNCbi5GqIxzFTNub38buGdgxHwZhwMFEpfpdbrx0vdr7cq3l_7gCU-JNsv8efDOxtK_KLwW9qNVAGNX3YwwU30KIFYY_IcGxPM4iS0H6my-s_eyfgSmmPAgdzMEtrP23OGV_aXR-u9FJpQx2hLQO2OUJ_j9526R8lp9yE5y0a4qYLtSfGxgrTZgPqevIOGCXDl5jaD_alk_ijT8Qm8TOzjC0EcEi70lrItEn3CuGbtCv-5Oi_yqq_DZ9-rzMH"/>
+</div>
+<figcaption class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Analog Tools</span>
+<span class="text-[10px] font-mono text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ID: #IMG_9001</span>
+</figcaption>
+</figure>
+</div>
+<div class="md:absolute md:top-[58%] md:left-[40%] md:w-[45%] z-10 animate-fade-up delay-400">
+<figure class="relative group">
+<div class="overflow-hidden rounded-sm shadow-xl hover-lift bg-slate-100 dark:bg-slate-900">
+<img alt="Atmospheric indoor shot with natural window light" class="w-full h-auto object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500 aspect-[4/3]" data-alt="Atmospheric indoor shot with natural window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNn0iQnifhWr3WZQ3gdcH8AMueTZEQ1yNYEqsMfachDW6u95T72mnW7MtMbliJ3f7LJ-_FKw2nYe4BST1dJ3oCEKpycajwmjQgJGB73cS4L5Gdh43k_sm5B_O1VN02ryjcrHdbVg1x9IrBBqEEEilvlrjO0bhjBGuDJu_AePpAOO-ypJG6xzob0_Uswtbr7SFPXU3u1rjERblm9eAQXRpn55ZmWf_XKkUIGnl8cRJiml6GJHTTH_j0_OJNwEhQY3BWBJh9F9YuZqT1"/>
+</div>
+<figcaption class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Morning Light / 4B</span>
+<span class="text-[10px] font-mono text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ID: #IMG_9105</span>
+</figcaption>
+</figure>
+</div>
+<div class="md:absolute md:top-[85%] md:right-[10%] md:w-[25%] z-30 animate-fade-up delay-500">
+<figure class="relative group">
+<div class="overflow-hidden rounded-sm shadow-lg hover-lift bg-slate-100 dark:bg-slate-900 rotate-2 group-hover:rotate-0 transition-transform duration-500">
+<img alt="Red sneakers product shot on concrete background" class="w-full h-auto object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500 aspect-square" data-alt="Red sneakers product shot on concrete background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgpOHTT-uW5z4XCwUr7BHTGJ5qgOUiwofDpQJJVugisqgCgnuQf1MIgx-VltlFf90q7fyyipUTHItlA7ZLhk7IaL6G-YBEWlyPsnFVgVt_fYRhkxe-h8ivQopfOy7E4CmSgY9tKq3SO69yIrDXTfHYteHuuPIqr14rB2Zk4e4qQlq_NI8WyWd7ARIF9hbm4LWwP5W5YTDO00I_HcFHwfwCD_XVLQP8V8GMw2VvKr9GFb-B1i5DgB4GT-JRkHpxj8WltkjDlffQ0gW2"/>
+</div>
+<figcaption class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Texture Study</span>
+<span class="text-[10px] font-mono text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ID: #IMG_9220</span>
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="hidden md:block h-[130vh]"></div>
+<div class="mt-16 border-t border-slate-200 dark:border-slate-800 pt-8 flex justify-center">
+<p class="font-mono text-xs text-slate-400 text-center uppercase tracking-widest">End of Query Results</p>
+</div>
+</main>
+<footer class="w-full py-12 px-6 border-t border-slate-100 dark:border-slate-800/50 bg-background-light dark:bg-background-dark">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-slate-400 dark:text-slate-500 text-sm font-mono text-[10px] uppercase tracking-wider">
+                    © 2024 Student Name_Database
+                </div>
+<div class="flex items-center gap-6">
+<a aria-label="Instagram" class="text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-lg">photo_camera</span>
+</a>
+<a aria-label="Twitter" class="text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</a>
+<a aria-label="LinkedIn" class="text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-lg">work</span>
+</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+
+</body></html>

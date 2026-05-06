@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Archive Index - Minimalist Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Noto+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#333333",
+                        "accent": "#666666",
+                        "background-light": "#ffffff",
+                        "background-dark": "#0f0f0f",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    letterSpacing: {
+                        "tighter": "-0.05em",
+                        "tight": "-0.025em",
+                        "normal": "0",
+                        "wide": "0.025em",
+                        "wider": "0.05em",
+                        "widest": "0.1em",
+                        "widest-xl": "0.25em",
+                    },
+                    transitionTimingFunction: {
+                        'cinema': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .archive-item:hover .category-preview {
+            opacity: 0.15;
+            transform: scale(1.02) translate(-50%, -50%);
+        }
+        .tag-item:hover .tag-preview {
+            opacity: 0.15;
+            transform: scale(1.02) translate(-50%, -50%);
+        }
+        .category-preview, .tag-preview {
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 50vw;
+            height: 60vh;
+            transform: translate(-50%, -50%) scale(0.98);
+            z-index: -1;
+            filter: blur(0px) contrast(1.1);
+        }
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+        .hover-underline {
+            position: relative;
+        }
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 1px;
+            background-color: currentColor;
+            transition: width 0.4s ease;
+        }
+        .group:hover .hover-underline::after {
+            width: 100%;
+        }.search-container {
+            position: relative;
+            z-index: 50;
+        }.search-line {
+            width: 20%;height: 1px;
+            background-color: #cbd5e1;transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease;
+        }
+        .dark .search-line {
+             background-color: #334155;}.search-container:focus-within .search-line {
+            width: 100%;
+            background-color: #0f172a;}
+        .dark .search-container:focus-within .search-line {
+             background-color: #f8fafc;}.search-results {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .search-container:focus-within .search-results {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }.content-layer {
+            transition: filter 0.5s ease, opacity 0.5s ease;
+        }
+        body:has(.search-container:focus-within) .content-layer {
+            filter: blur(4px);
+            opacity: 0.3;
+        }.custom-caret {
+             caret-color: #0f172a;
+        }
+        .dark .custom-caret {
+             caret-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-hidden relative selection:bg-slate-200 dark:selection:bg-slate-700">
+<div class="fixed inset-0 pointer-events-none z-50 bg-noise opacity-30 mix-blend-overlay"></div>
+<header class="fixed top-0 left-0 w-full z-50 flex items-start justify-between px-8 py-8 md:px-12 md:py-8 pointer-events-none">
+<div class="pointer-events-auto flex items-center gap-4">
+<h2 class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">[ Archive_V1.0 ]</h2>
+</div>
+<nav class="flex flex-col items-end gap-1 pointer-events-auto">
+<a class="text-xs font-mono uppercase tracking-widest hover:text-accent transition-colors relative group" href="#">
+                / Home
+            </a>
+<a class="text-xs font-mono uppercase tracking-widest hover:text-accent transition-colors relative group" href="#">
+                / About
+            </a>
+</nav>
+</header>
+<main class="flex-grow flex flex-col items-center justify-start relative z-10 w-full h-screen pt-32 pb-12 px-8 md:px-24 lg:px-48 max-w-7xl mx-auto">
+<div class="w-full mb-16 md:mb-12 relative search-container group max-w-2xl mx-auto">
+<div class="relative w-full">
+<input class="custom-caret w-full bg-transparent border-none p-0 py-3 text-2xl md:text-3xl font-display font-normal focus:ring-0 focus:outline-none placeholder:text-slate-300 dark:placeholder:text-slate-600 transition-colors cursor-text text-slate-900 dark:text-slate-100 text-center" placeholder="Search archive..." type="text"/>
+<div class="flex justify-center w-full">
+<div class="search-line"></div>
+</div>
+<span class="material-symbols-outlined absolute right-0 top-4 text-slate-300 dark:text-slate-600 font-light text-xl pointer-events-none transition-opacity duration-300 opacity-100 group-focus-within:opacity-0">search</span>
+</div>
+<div class="absolute -left-12 top-6 hidden xl:block transition-opacity duration-300 opacity-100 group-focus-within:opacity-50">
+<span class="text-[10px] font-mono text-slate-400 rotate-90 origin-right block">QUERY_INPUT</span>
+</div>
+<div class="search-results absolute top-full left-0 w-full mt-6 bg-white/90 dark:bg-black/90 backdrop-blur-sm border border-slate-100 dark:border-slate-800 p-6 md:p-8 rounded-sm shadow-2xl z-50">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="space-y-3">
+<h4 class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">Collections</h4>
+<ul class="space-y-2">
+<li><a class="block font-display text-lg text-slate-800 dark:text-slate-200 hover:text-slate-500 transition-colors" href="#">Urban Stories</a></li>
+<li><a class="block font-display text-lg text-slate-800 dark:text-slate-200 hover:text-slate-500 transition-colors" href="#">Film Noir</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h4 class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">Tags</h4>
+<ul class="space-y-1">
+<li><a class="block font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">#NightCity <span class="opacity-50 ml-1">24</span></a></li>
+<li><a class="block font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">#Neon <span class="opacity-50 ml-1">07</span></a></li>
+<li><a class="block font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">#Monochrome <span class="opacity-50 ml-1">55</span></a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h4 class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">Stories</h4>
+<ul class="space-y-2">
+<li class="group/story cursor-pointer">
+<span class="block font-display italic text-base text-slate-600 dark:text-slate-300 group-hover/story:text-slate-900 dark:group-hover/story:text-white transition-colors">The last train to Shinjuku</span>
+<span class="text-[9px] font-mono text-slate-400">2023-10-15</span>
+</li>
+<li class="group/story cursor-pointer">
+<span class="block font-display italic text-base text-slate-600 dark:text-slate-300 group-hover/story:text-slate-900 dark:group-hover/story:text-white transition-colors">Shadows of Ginza</span>
+<span class="text-[9px] font-mono text-slate-400">2023-09-02</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="content-layer w-full grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 h-full">
+<div class="md:col-span-4 flex flex-col space-y-6 md:border-r border-slate-100 dark:border-slate-800 pr-8">
+<h3 class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2 block">Index / Collections</h3>
+<div class="flex flex-col space-y-3">
+<div class="group archive-item relative cursor-pointer">
+<div class="category-preview opacity-0">
+<img alt="Urban Stories" class="w-full h-full object-cover grayscale-[20%] sepia-[5%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi8DKXKAnfisTG4YW5NHp3Jc0mqOo3hMbUUwhVhHtmtjciYzT11QWgJSB9Obhr7xAhigotcWIDMHZvY5FvZ7n7JTzp2UY_V_XBJnUqNtKuY0Thp5mP6xkMlV3xzsxhlox8lEfISHon0U32qGfNDwPgZNb3H19jx505KsVNFCzUSd9GSdnE3YAojEqDjMdpH5YvrxQhWMb7Ph6Eprq1HIUiQKT33uimTsKPnYIeMA-PkCRjrRLpaJ1CSybxXuLQfNkmOZAKI3YPpWK2"/>
+</div>
+<div class="flex justify-between items-baseline group-hover:pl-2 transition-all duration-300">
+<span class="text-2xl font-display text-slate-800 dark:text-slate-200 hover-underline">Urban Stories</span>
+<span class="text-[10px] font-mono text-slate-400">01</span>
+</div>
+</div>
+<div class="group archive-item relative cursor-pointer">
+<div class="category-preview opacity-0">
+<img alt="Nature &amp; Soul" class="w-full h-full object-cover grayscale-[20%] sepia-[5%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRuu35BZgkPorA-y-He4mHb-INk-4qaalg84aVluxzmp8GgVZf-VD3LCDumQZivbU9o4345ypDazpHYAmKSUOCKF7Awx4Kqh0-obmlaFoppvtQmzsauY6oPq3RxjlgjifE4s-SKQ9aYWBoksNUF1XJ44NYBDyeZnSQ5K-rWAQDCk5BrIhOZcZZsdaLm7giQwLx0D3g1fmdpeLV3X7o9gvTN9JJLvlaDIozOXZETLdgTduPsloVkA7fD9Ya4pHRxH4mlBh4EhCfVwN3"/>
+</div>
+<div class="flex justify-between items-baseline group-hover:pl-2 transition-all duration-300">
+<span class="text-2xl font-display text-slate-800 dark:text-slate-200 hover-underline">Nature &amp; Soul</span>
+<span class="text-[10px] font-mono text-slate-400">02</span>
+</div>
+</div>
+<div class="group archive-item relative cursor-pointer">
+<div class="category-preview opacity-0">
+<img alt="Film Noir" class="w-full h-full object-cover grayscale-[100%] contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcjKYxmGRtUdQVyTGTMAh_bZmFZaAwFtHKRl89p2BfrLWu3o55l50mpFW9COF5uZkX3VE2aPTWmPB9QVzUcHohoNDd7dCd_7DYd0Jf3AS-4Gcbx9PM1qbr2r_Jzh9A6E6tclS3foscZtKPeImzmAklnsyrc7ckm2Rt5ACZi5G2J7na1xGOLDhAeJF3w446c8AUt0jjf99_EgXzEkWdKgtMpAE5A1iPfVVv9CXG8fug97WrA3iB9Wi0jSDILGVhAqqGaLzVLt6xpvja"/>
+</div>
+<div class="flex justify-between items-baseline group-hover:pl-2 transition-all duration-300">
+<span class="text-2xl font-display text-slate-800 dark:text-slate-200 hover-underline">Film Noir</span>
+<span class="text-[10px] font-mono text-slate-400">03</span>
+</div>
+</div>
+<div class="group archive-item relative cursor-pointer">
+<div class="category-preview opacity-0">
+<img alt="Abstract Code" class="w-full h-full object-cover grayscale-[20%] sepia-[5%] hue-rotate-15" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrL5a9U3POEJXHZ9cNQ0_E3hTGHqp781n3g_BHurN_7JpsG7Zp-C9XsZY_qJ6wJpc91ajaH0ME7dIHw9qrUH5V9jayPfZvrI_x-FD9Qnq1zyPrRl8MgJPVJYkrXZ9f24CeZl95QZRmfoF9z4TSb6Sfp9mdwluNYYFU4wuQ2xnJDSW_8_az3w32j_wJ6pNqSRd3XF2-iRZV4gx_QU9pZLOtWdoAHp8PF5S_-u1SlP_IfdmIZOP8zKKHP7z12EbnZLTlzcccuTeb-yMw"/>
+</div>
+<div class="flex justify-between items-baseline group-hover:pl-2 transition-all duration-300">
+<span class="text-2xl font-display text-slate-800 dark:text-slate-200 hover-underline">Abstract Code</span>
+<span class="text-[10px] font-mono text-slate-400">04</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-12">
+<div class="text-[10px] font-mono text-slate-400 leading-relaxed">
+<p>STATUS: ONLINE</p>
+<p>LAST_UPDATE: 2023-11-04</p>
+<p>TOTAL_ASSETS: 142</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-8 flex flex-col pl-0 md:pl-8">
+<h3 class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-6 block">Metadata / Tags</h3>
+<div class="flex flex-wrap gap-x-6 gap-y-3 content-start">
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Night City Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi8DKXKAnfisTG4YW5NHp3Jc0mqOo3hMbUUwhVhHtmtjciYzT11QWgJSB9Obhr7xAhigotcWIDMHZvY5FvZ7n7JTzp2UY_V_XBJnUqNtKuY0Thp5mP6xkMlV3xzsxhlox8lEfISHon0U32qGfNDwPgZNb3H19jx505KsVNFCzUSd9GSdnE3YAojEqDjMdpH5YvrxQhWMb7Ph6Eprq1HIUiQKT33uimTsKPnYIeMA-PkCRjrRLpaJ1CSybxXuLQfNkmOZAKI3YPpWK2"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #NightCity<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">24</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="50mm Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcjKYxmGRtUdQVyTGTMAh_bZmFZaAwFtHKRl89p2BfrLWu3o55l50mpFW9COF5uZkX3VE2aPTWmPB9QVzUcHohoNDd7dCd_7DYd0Jf3AS-4Gcbx9PM1qbr2r_Jzh9A6E6tclS3foscZtKPeImzmAklnsyrc7ckm2Rt5ACZi5G2J7na1xGOLDhAeJF3w446c8AUt0jjf99_EgXzEkWdKgtMpAE5A1iPfVVv9CXG8fug97WrA3iB9Wi0jSDILGVhAqqGaLzVLt6xpvja"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #50mm<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">82</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Golden Hour Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRuu35BZgkPorA-y-He4mHb-INk-4qaalg84aVluxzmp8GgVZf-VD3LCDumQZivbU9o4345ypDazpHYAmKSUOCKF7Awx4Kqh0-obmlaFoppvtQmzsauY6oPq3RxjlgjifE4s-SKQ9aYWBoksNUF1XJ44NYBDyeZnSQ5K-rWAQDCk5BrIhOZcZZsdaLm7giQwLx0D3g1fmdpeLV3X7o9gvTN9JJLvlaDIozOXZETLdgTduPsloVkA7fD9Ya4pHRxH4mlBh4EhCfVwN3"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #GoldenHour<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">15</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Muse Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcjKYxmGRtUdQVyTGTMAh_bZmFZaAwFtHKRl89p2BfrLWu3o55l50mpFW9COF5uZkX3VE2aPTWmPB9QVzUcHohoNDd7dCd_7DYd0Jf3AS-4Gcbx9PM1qbr2r_Jzh9A6E6tclS3foscZtKPeImzmAklnsyrc7ckm2Rt5ACZi5G2J7na1xGOLDhAeJF3w446c8AUt0jjf99_EgXzEkWdKgtMpAE5A1iPfVVv9CXG8fug97WrA3iB9Wi0jSDILGVhAqqGaLzVLt6xpvja"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Muse<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">09</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Geometry Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrL5a9U3POEJXHZ9cNQ0_E3hTGHqp781n3g_BHurN_7JpsG7Zp-C9XsZY_qJ6wJpc91ajaH0ME7dIHw9qrUH5V9jayPfZvrI_x-FD9Qnq1zyPrRl8MgJPVJYkrXZ9f24CeZl95QZRmfoF9z4TSb6Sfp9mdwluNYYFU4wuQ2xnJDSW_8_az3w32j_wJ6pNqSRd3XF2-iRZV4gx_QU9pZLOtWdoAHp8PF5S_-u1SlP_IfdmIZOP8zKKHP7z12EbnZLTlzcccuTeb-yMw"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Geometry<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">31</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Silence Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRuu35BZgkPorA-y-He4mHb-INk-4qaalg84aVluxzmp8GgVZf-VD3LCDumQZivbU9o4345ypDazpHYAmKSUOCKF7Awx4Kqh0-obmlaFoppvtQmzsauY6oPq3RxjlgjifE4s-SKQ9aYWBoksNUF1XJ44NYBDyeZnSQ5K-rWAQDCk5BrIhOZcZZsdaLm7giQwLx0D3g1fmdpeLV3X7o9gvTN9JJLvlaDIozOXZETLdgTduPsloVkA7fD9Ya4pHRxH4mlBh4EhCfVwN3"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Silence<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">42</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Neon Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi8DKXKAnfisTG4YW5NHp3Jc0mqOo3hMbUUwhVhHtmtjciYzT11QWgJSB9Obhr7xAhigotcWIDMHZvY5FvZ7n7JTzp2UY_V_XBJnUqNtKuY0Thp5mP6xkMlV3xzsxhlox8lEfISHon0U32qGfNDwPgZNb3H19jx505KsVNFCzUSd9GSdnE3YAojEqDjMdpH5YvrxQhWMb7Ph6Eprq1HIUiQKT33uimTsKPnYIeMA-PkCRjrRLpaJ1CSybxXuLQfNkmOZAKI3YPpWK2"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Neon<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">07</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Monochrome Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcjKYxmGRtUdQVyTGTMAh_bZmFZaAwFtHKRl89p2BfrLWu3o55l50mpFW9COF5uZkX3VE2aPTWmPB9QVzUcHohoNDd7dCd_7DYd0Jf3AS-4Gcbx9PM1qbr2r_Jzh9A6E6tclS3foscZtKPeImzmAklnsyrc7ckm2Rt5ACZi5G2J7na1xGOLDhAeJF3w446c8AUt0jjf99_EgXzEkWdKgtMpAE5A1iPfVVv9CXG8fug97WrA3iB9Wi0jSDILGVhAqqGaLzVLt6xpvja"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Monochrome<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">55</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Analog Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrL5a9U3POEJXHZ9cNQ0_E3hTGHqp781n3g_BHurN_7JpsG7Zp-C9XsZY_qJ6wJpc91ajaH0ME7dIHw9qrUH5V9jayPfZvrI_x-FD9Qnq1zyPrRl8MgJPVJYkrXZ9f24CeZl95QZRmfoF9z4TSb6Sfp9mdwluNYYFU4wuQ2xnJDSW_8_az3w32j_wJ6pNqSRd3XF2-iRZV4gx_QU9pZLOtWdoAHp8PF5S_-u1SlP_IfdmIZOP8zKKHP7z12EbnZLTlzcccuTeb-yMw"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Analog<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">11</span>
+</span>
+</div>
+<div class="group tag-item relative cursor-pointer">
+<div class="tag-preview opacity-0">
+<img alt="Candid Preview" class="w-full h-full object-cover grayscale-[40%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi8DKXKAnfisTG4YW5NHp3Jc0mqOo3hMbUUwhVhHtmtjciYzT11QWgJSB9Obhr7xAhigotcWIDMHZvY5FvZ7n7JTzp2UY_V_XBJnUqNtKuY0Thp5mP6xkMlV3xzsxhlox8lEfISHon0U32qGfNDwPgZNb3H19jx505KsVNFCzUSd9GSdnE3YAojEqDjMdpH5YvrxQhWMb7Ph6Eprq1HIUiQKT33uimTsKPnYIeMA-PkCRjrRLpaJ1CSybxXuLQfNkmOZAKI3YPpWK2"/>
+</div>
+<span class="font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+                            #Candid<span class="text-slate-300 dark:text-slate-700 text-[10px] ml-1">19</span>
+</span>
+</div>
+</div>
+<div class="mt-12 border-t border-slate-100 dark:border-slate-800 pt-6">
+<h3 class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-4 block">System Properties</h3>
+<div class="grid grid-cols-2 gap-4 text-[10px] font-mono text-slate-500">
+<div>
+<span class="text-slate-400">CAMERA:</span> LEICA_M6
+                        </div>
+<div>
+<span class="text-slate-400">FILM:</span> KODAK_PORTRA_400
+                        </div>
+<div>
+<span class="text-slate-400">SCANNER:</span> NORITSU_HS-1800
+                        </div>
+<div>
+<span class="text-slate-400">LOCATION:</span> TOKYO_JP
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 w-full px-8 py-6 flex justify-between items-end pointer-events-none z-40 mix-blend-difference text-slate-500">
+<div class="text-[10px] uppercase tracking-widest font-mono opacity-60">
+            © 2023 50mm // ARCHIVE
+        </div>
+<div class="pointer-events-auto">
+<span class="material-symbols-outlined text-[18px] opacity-60 hover:opacity-100 cursor-pointer transition-opacity">grid_view</span>
+</div>
+</footer>
+
+</body></html>

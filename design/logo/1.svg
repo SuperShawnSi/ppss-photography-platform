@@ -1,0 +1,37 @@
+<svg class="ys-orbit-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Y + 3S geometric logo">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer frame -->
+    <circle class="ring" cx="256" cy="256" r="186" />
+
+    <!-- Y skeleton -->
+    <path class="y-spine" d="M256 138 L256 248" />
+    <path class="y-branch" d="M192 190 L256 254" />
+    <path class="y-branch" d="M320 190 L256 254" />
+
+    <!-- 3x S rails (one curve rotated around center) -->
+    <g class="rails">
+      <path class="rail" d="M256 92
+        C364 92 420 168 388 232
+        C356 296 276 292 244 336
+        C214 378 238 418 304 420
+        C376 422 416 372 420 324" />
+
+      <path class="rail" d="M256 92
+        C364 92 420 168 388 232
+        C356 296 276 292 244 336
+        C214 378 238 418 304 420
+        C376 422 416 372 420 324"
+        transform="rotate(120 256 256)" />
+
+      <path class="rail" d="M256 92
+        C364 92 420 168 388 232
+        C356 296 276 292 244 336
+        C214 378 238 418 304 420
+        C376 422 416 372 420 324"
+        transform="rotate(240 256 256)" />
+    </g>
+  </g>
+
+  <!-- Center anchor -->
+  <circle class="hub" cx="256" cy="256" r="10" fill="currentColor" />
+</svg>

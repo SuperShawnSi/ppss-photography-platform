@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Me - The Engineer &amp; The Lens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1466b8",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="flex w-full items-center justify-between px-6 py-6 md:px-12 lg:px-20">
+<div class="flex items-center gap-3">
+<a class="group flex items-center gap-2 text-slate-900 dark:text-slate-100 transition-colors hover:text-primary" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-2xl">shutter_speed</span>
+<span class="text-lg font-bold tracking-tight">Portfolio</span>
+</a>
+</div>
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Category</a>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col justify-center px-6 py-10 md:px-12 lg:px-20">
+<div class="mx-auto flex w-full max-w-7xl flex-col gap-12 lg:flex-row lg:items-center lg:gap-24">
+<!-- Left Column: Image -->
+<!-- The image is styled to look like a 50mm portrait. We use aspect-[4/5] for a classic portrait ratio. -->
+<div class="relative w-full lg:w-5/12 xl:w-1/2 flex justify-center lg:justify-end">
+<div class="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-lg shadow-xl ring-1 ring-slate-900/5 dark:ring-slate-100/10">
+<img alt="Candid portrait of a photographer holding a camera in natural light" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" data-alt="Candid portrait of a photographer holding a camera in natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA93STXvpzr6C0hzFRzk5_hU26bSNbxQek1tJ1Y8IuGEwJZzkuysB6Kgx7-nAK2gm8k59MwsLyi5YykvkB3MNDo7PpTeHTObNzP6wxnwXJ9Uqfi9XspRHRJkmlVqsH12CrA333pR4lCpoypUPDKY5TWAKHPthU7bWZAvztxCSYJ5XqtsAuis-mlUsg8ZeTvUDK1uaNuUH3dLzdEfnE8tJujzsF_VFlNJxjLoHunl6swqxiohfAtdwfUjLjdlz2b_e6v8yy2qJ1iBhno"/>
+<!-- Subtle film grain overlay effect using CSS opacity -->
+<div class="absolute inset-0 bg-slate-900/5 mix-blend-overlay pointer-events-none"></div>
+</div>
+</div>
+<!-- Right Column: Text Content -->
+<div class="flex w-full flex-col justify-center lg:w-7/12 xl:w-1/2">
+<div class="max-w-xl">
+<span class="mb-4 inline-block text-sm font-medium tracking-widest text-primary uppercase">About Me</span>
+<h1 class="mb-8 text-4xl font-light italic leading-tight tracking-tight text-slate-900 dark:text-slate-50 md:text-5xl lg:text-6xl">
+                            The Engineer &amp;<br/>The Lens
+                        </h1>
+<div class="space-y-6 text-lg font-light leading-relaxed text-slate-600 dark:text-slate-300 md:text-xl md:leading-loose">
+<p>
+                                By day, I navigate the structured logic of Computer Science, building systems where every variable has a place. By light, I capture the quiet moments that often go unnoticed, finding beauty in the unstructured chaos of the world.
+                            </p>
+<p>
+                                This portfolio is a collection of 50mm stories. It is a study of intimacy and candor, largely inspired by my muse who taught me that the best frames are never planned.
+                            </p>
+</div>
+<div class="mt-12 flex flex-col gap-8 border-t border-slate-200 dark:border-slate-800 pt-8 sm:flex-row sm:items-center sm:justify-between">
+<div class="flex flex-col gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Contact</span>
+<a class="text-base text-slate-900 dark:text-slate-100 hover:text-primary dark:hover:text-primary transition-colors" href="mailto:email@example.com">email@example.com</a>
+</div>
+<div class="flex items-center gap-6">
+<a class="group flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">code</span>
+<span class="text-sm">GitHub</span>
+</a>
+<a class="group flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">photo_camera</span>
+<span class="text-sm">Instagram</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Minimal Footer for copyright -->
+<footer class="mt-auto w-full py-6 text-center">
+<p class="text-xs text-slate-400 dark:text-slate-600">© 2023 CS Student Portfolio. All rights reserved.</p>
+</footer>
+</div>
+</body></html>

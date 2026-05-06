@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Y + 3S Logo Concepts</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #f3f3f3;
+        color: #111;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+      }
+      .wrap {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 40px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        letter-spacing: 0.04em;
+      }
+      .sub {
+        margin: 0 0 28px;
+        color: #5a5a5a;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(320px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e7e7e7;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .canvas {
+        display: grid;
+        place-items: center;
+        min-height: 460px;
+        background: #fff;
+      }
+      .meta {
+        border-top: 1px solid #efefef;
+        padding: 14px 16px 16px;
+      }
+      .meta h2 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .meta p {
+        margin: 0;
+        font-size: 12px;
+        color: #666;
+        line-height: 1.5;
+      }
+      svg { width: 320px; height: 320px; }
+      @media (max-width: 980px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Y + 3S / Black-White Concept Set</h1>
+      <p class="sub">Core skeleton: Y-frame + segmented circle + internal S language</p>
+      <section class="grid">
+        <article class="card">
+          <div class="canvas">
+            <svg viewBox="0 0 320 320" aria-label="Negative Space Cut">
+              <rect x="0" y="0" width="320" height="320" fill="#fff"/>
+              <circle cx="160" cy="160" r="112" fill="#111"/>
+              <path d="M160 48 L160 152" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+              <path d="M96 104 L160 168" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+              <path d="M224 104 L160 168" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+              <path d="M111 196 C131 176 160 176 179 196 C196 213 194 237 172 248 C149 259 127 254 111 240" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+              <path d="M178 126 C158 106 129 106 110 126 C93 143 95 167 117 178 C140 189 162 184 178 170" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="meta">
+            <h2>01 Negative Space Cut</h2>
+            <p>最极简，S 由负空间切出，整体是强烈黑白块面对比。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="canvas">
+            <svg viewBox="0 0 320 320" aria-label="Monoline Blueprint">
+              <rect x="0" y="0" width="320" height="320" fill="#fff"/>
+              <circle cx="160" cy="160" r="112" fill="none" stroke="#111" stroke-width="8"/>
+              <path d="M160 52 L160 156" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              <path d="M96 104 L160 168" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              <path d="M224 104 L160 168" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              <path d="M118 205 C139 184 168 184 186 202 C202 218 199 239 179 249 C159 259 134 256 118 242" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              <path d="M178 125 C157 106 128 106 110 124 C94 140 97 161 117 171 C137 181 162 178 178 164" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="meta">
+            <h2>02 Monoline Blueprint</h2>
+            <p>统一线宽，工程蓝图气质，强调几何秩序与精密感。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="canvas">
+            <svg viewBox="0 0 320 320" aria-label="Solid & Stencil">
+              <rect x="0" y="0" width="320" height="320" fill="#fff"/>
+              <circle cx="160" cy="160" r="112" fill="#111"/>
+              <path d="M160 56 L160 152" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+              <path d="M98 108 L160 170" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+              <path d="M222 108 L160 170" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+              <path d="M103 204 C126 181 159 180 184 199 C203 214 205 241 184 256 C161 271 125 268 103 247 C95 239 94 229 103 220 C114 230 127 237 145 237 C157 237 168 233 174 227 C181 220 179 211 170 205 C157 196 141 198 127 194 C109 188 99 177 99 161 C99 145 109 132 123 124 C146 111 175 114 195 132 C202 138 205 146 198 154 C184 144 171 138 154 138 C143 138 133 142 126 149 C120 155 121 163 129 169 C141 178 160 175 177 182 C196 189 209 201 209 220 C209 238 198 252 182 261 C156 275 121 271 97 251" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="meta">
+            <h2>03 Solid &amp; Stencil</h2>
+            <p>块面更有力，S 的镂空带来品牌印章感与识别冲击。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="canvas">
+            <svg viewBox="0 0 320 320" aria-label="Architectural Weave">
+              <rect x="0" y="0" width="320" height="320" fill="#fff"/>
+              <circle cx="160" cy="160" r="112" fill="none" stroke="#111" stroke-width="10"/>
+              <path d="M160 54 L160 154" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+              <path d="M97 106 L160 169" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+              <path d="M223 106 L160 169" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+
+              <path d="M108 203 C130 181 159 180 183 197" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M112 217 C134 196 164 194 187 210" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M114 231 C137 212 168 210 190 224" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M188 125 C165 106 136 107 114 124" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M185 139 C163 122 134 123 113 139" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M182 153 C160 138 133 139 113 154" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="meta">
+            <h2>04 Architectural Weave</h2>
+            <p>多线并行产生“结构编织”动势，保留骨架同时更具动态。</p>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  </body>
+</html>

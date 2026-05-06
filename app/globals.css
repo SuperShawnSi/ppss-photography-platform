@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f8;
+  --foreground: #111921;
+  --primary: #1466b8;
+  --text-soft: #64748b;
+  --border: #e2e8f0;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #111921;
+  --foreground: #f6f7f8;
+  --primary: #1466b8;
+  --text-soft: #94a3b8;
+  --border: #1e293b;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--background);
+  scrollbar-gutter: stable;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-newsreader), Georgia, serif;
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.theme-transitioning .animate-fade-up,
+.theme-transitioning .scroll-fade-up,
+.theme-transitioning .animate-fade-in-soft {
+  animation-play-state: paused !important;
+}
+
+.theme-transitioning :where(
+  body,
+  header,
+  main,
+  footer,
+  nav,
+  section,
+  article,
+  aside,
+  div,
+  span,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  a,
+  button,
+  input,
+  label,
+  figure,
+  figcaption
+) {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color !important;
+  transition-duration: 240ms !important;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  transition-delay: 0ms !important;
+}
+
+html.theme-ios-swap::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--theme-scrim-color, var(--background));
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.theme-ios-swap.theme-ios-swap-fadeout::after {
+  opacity: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 102, 184, 0.2);
+  border-radius: 3px;
+}
+
+/* Animations from Stitch */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInSoft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes viewportPresence {
+  0% { opacity: 0; transform: translateY(22px); }
+  14% { opacity: 1; transform: translateY(0); }
+  94% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes masonryViewportFade {
+  0% { opacity: 0.6; }
+  20% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+@keyframes mobileViewportPresence {
+  0% { opacity: 0.44; transform: translateY(10px); }
+  12% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.44; transform: translateY(-6px); }
+}
+
+@keyframes mobileMasonryViewportFade {
+  0% { opacity: 0.4; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+@keyframes stitchPhotoDevelop {
+  0% {
+    filter: blur(2px) grayscale(34%) contrast(98%) brightness(106%);
+    opacity: 0.9;
+    transform: scale(0.997);
+  }
+  55% {
+    filter: blur(0.8px) grayscale(12%) contrast(100%) brightness(102%);
+    opacity: 0.98;
+  }
+  100% {
+    filter: blur(0) grayscale(0%) contrast(100%) brightness(100%);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stitchGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-2%, 1%); }
+  60% { transform: translate(2%, -1%); }
+}
+
+@keyframes stitchGrainFade {
+  0% { opacity: 0.12; }
+  80% { opacity: 0.05; }
+  100% { opacity: 0; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-soft {
+  animation: fadeInSoft 0.78s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.masonry-scroll-fade {
+  opacity: 1;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  @supports (animation-timeline: view()) {
+    .scroll-fade-up {
+      animation: viewportPresence linear both;
+      animation-timeline: view();
+      animation-range: entry 4% exit 98%;
+    }
+
+    .masonry-scroll-fade {
+      animation: masonryViewportFade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .scroll-fade-up {
+    animation: fadeUp 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .masonry-scroll-fade {
+    animation: fadeInSoft 0.5s ease-out both;
+  }
+}
+
+/* Mobile: keep subtle fade without making frames disappear. */
+@media (max-width: 767px), (pointer: coarse) {
+  @supports (animation-timeline: view()) {
+    .scroll-fade-up {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .masonry-scroll-fade {
+      opacity: 1;
+      animation: none;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .scroll-fade-up {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .masonry-scroll-fade {
+      opacity: 1;
+      animation: none;
+    }
+  }
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Hover lift effect for images */
+.hover-lift {
+  transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+  will-change: transform;
+}
+.hover-lift:hover {
+  transform: translateY(-2px) scale(1.006);
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.25);
+}
+
+/* Film grain texture */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (pointer: coarse) {
+  .grain-overlay::before {
+    display: none;
+  }
+}
+
+.stitch-photo-reveal {
+  animation: stitchPhotoDevelop 0.9s cubic-bezier(0.22, 0.8, 0.32, 1) both;
+  animation-delay: var(--stitch-develop-delay, 0ms);
+  will-change: filter, opacity, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Prevent Safari/sub-pixel hairline seams around rounded image frames. */
+.photo-surface {
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.stitch-photo-grain {
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:
+    stitchGrainShift 480ms steps(2) 2,
+    stitchGrainFade 1.05s ease-out forwards;
+  animation-delay: var(--stitch-develop-delay, 0ms), var(--stitch-develop-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stitch-photo-reveal {
+    animation: none;
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .stitch-photo-grain {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Keep detail-page scrolling behavior while hiding desktop scrollbars. */
+.detail-scroll-pane {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.detail-scroll-pane::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

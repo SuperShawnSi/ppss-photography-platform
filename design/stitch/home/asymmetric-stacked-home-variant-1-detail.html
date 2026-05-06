@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clean Detail View with Story &amp; EXIF Below</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "gallery-white": "#ffffff",
+                        "charcoal": "#1a1a1a",
+                        "mid-grey": "#555555",
+                        "light-grey": "#e5e5e5",
+                        "subtitle-yellow": "#f5c518", 
+                    },
+                    fontFamily: {
+                        "serif": ["Newsreader", "serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gallery-white text-charcoal min-h-screen flex flex-col overflow-x-hidden selection:bg-charcoal selection:text-white antialiased">
+<nav class="fixed top-0 left-0 right-0 z-50 px-6 py-6 md:px-12 flex justify-between items-start pointer-events-none">
+<a class="pointer-events-auto group flex items-center gap-3 text-mid-grey hover:text-charcoal transition-colors duration-500" href="#">
+<span class="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform duration-500">arrow_back</span>
+<span class="font-serif italic text-lg tracking-wide">Back to Gallery</span>
+</a>
+<div class="hidden md:block text-mid-grey font-mono text-xs tracking-widest uppercase opacity-70">
+            Student Portfolio
+        </div>
+</nav>
+<main class="relative w-full min-h-screen flex flex-col items-center justify-center p-4 md:p-12 lg:p-20 pt-24 md:pt-28">
+<a aria-label="Previous Photo" class="fixed left-4 top-1/2 -translate-y-1/2 z-40 p-4 text-mid-grey hover:text-charcoal transition-all duration-500 hover:scale-110 hidden md:block" href="#">
+<span class="material-symbols-outlined text-3xl font-light">chevron_left</span>
+</a>
+<a aria-label="Next Photo" class="fixed right-4 top-1/2 -translate-y-1/2 z-40 p-4 text-mid-grey hover:text-charcoal transition-all duration-500 hover:scale-110 hidden md:block" href="#">
+<span class="material-symbols-outlined text-3xl font-light">chevron_right</span>
+</a>
+<div class="relative w-full max-w-5xl flex flex-col items-center group">
+<div class="relative overflow-hidden shadow-sm fade-in w-full flex justify-center bg-gray-50/50">
+<img alt="Cinematic 50mm portrait in misty landscape" class="block w-auto h-auto max-h-[70vh] object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUUCjkcDJuxGW5AJTWyB343cs2E5sR5pdMY0hOzBiH-g2oq29uIAnnnTTqnYrfexxbhtNgxrvfXrensCpNbHfPjqmPl-e6bi_na2n1JxySQ4eFvPBFT3MFTmammmil9dn__9VdVL5xzdTeWVNQ8qIaJToFSCBi9SLyu0S6V3Nzj6CjzaA0N3wz8B7OwufrE57nQZyyG5VFEYCRQgSUK2Nz5UExConj266Is_6TjWSEdSq6a8OGg7N-9PtR47kUqaCeBWVJL4s32nv-"/>
+</div>
+<div class="w-full mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 opacity-0 animate-[fadeIn_1s_ease-out_0.5s_forwards]">
+<div class="md:col-span-7 lg:col-span-8 pr-4 md:border-r border-light-grey">
+<h1 class="font-serif text-2xl md:text-3xl text-charcoal mb-4">The Solitude of Morning</h1>
+<p class="font-serif text-lg md:text-xl leading-relaxed text-mid-grey italic">
+                "She said the silence here was louder than the city. It was the kind of quiet that fills your lungs, heavy and cold, reminding you that you are just a visitor in a world that existed long before you and will persist long after you leave."
+            </p>
+</div>
+<div class="md:col-span-5 lg:col-span-4 flex flex-col justify-end pb-1 md:pl-6">
+<div class="grid grid-cols-2 gap-y-4 gap-x-6">
+<div class="flex flex-col">
+<span class="font-mono text-[10px] uppercase tracking-widest text-mid-grey opacity-60 mb-1">Camera</span>
+<span class="font-mono text-xs text-charcoal">Leica M6</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-[10px] uppercase tracking-widest text-mid-grey opacity-60 mb-1">Lens</span>
+<span class="font-mono text-xs text-charcoal">50mm f/1.4</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-[10px] uppercase tracking-widest text-mid-grey opacity-60 mb-1">Film Stock</span>
+<span class="font-mono text-xs text-charcoal">Portra 400</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono text-[10px] uppercase tracking-widest text-mid-grey opacity-60 mb-1">Location</span>
+<span class="font-mono text-xs text-charcoal">Hokkaido, JP</span>
+</div>
+<div class="flex flex-col col-span-2 pt-4 border-t border-light-grey mt-2">
+<span class="font-mono text-[10px] uppercase tracking-widest text-mid-grey opacity-60 mb-1">Date</span>
+<span class="font-mono text-xs text-charcoal">October 14, 2023</span>
+</div>
+<div class="col-span-2 mt-1">
+<a class="group/cat inline-flex items-center text-xs font-mono text-mid-grey hover:text-charcoal transition-colors duration-300" href="#">
+<span class="opacity-60 mr-2 uppercase tracking-widest text-[10px]">Collection:</span>
+<span class="border-b border-light-grey group-hover/cat:border-charcoal transition-colors duration-300">Urban Stories</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-6 flex justify-between md:hidden bg-gradient-to-t from-white to-transparent pointer-events-none">
+<div class="pointer-events-auto flex w-full justify-between">
+<a class="text-mid-grey hover:text-charcoal flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="font-mono text-xs uppercase tracking-widest">Prev</span>
+</a>
+<a class="text-mid-grey hover:text-charcoal flex items-center gap-2" href="#">
+<span class="font-mono text-xs uppercase tracking-widest">Next</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</body></html>
